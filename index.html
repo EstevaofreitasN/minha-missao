@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Missão ETEC — aplicativo web de produtividade</title>
+  <title>Minha Missão — avance todo dia</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>🎯 Missão ETEC</h1>
-    <p>Missões diárias, foco e revisão espaçada — aplicativo web de Estevão Freitas.</p>
+    <h1>🎯 Minha Missão</h1>
+    <p>Defina a sua missão e avance um pouco todo dia — estudo, trabalho, saúde, fé, casa, dinheiro e vida pessoal.</p>
+    <form id="form-missao-principal">
+      <label for="missao-principal">Qual é a sua missão?</label>
+      <input id="missao-principal" placeholder="Ex.: cuidar da minha saúde e organizar minha vida" required>
+      <button>Salvar minha missão</button>
+    </form>
+    <p id="missao-atual"></p>
     <div id="placar">
       <span id="xp">XP: 0</span>
       <span id="nivel">Nível 1</span>
@@ -22,8 +28,17 @@
     <section>
       <h2>📋 Missões de hoje</h2>
       <form id="form-missao">
-        <input id="nova-missao" placeholder="Ex.: revisar HTML por 20 minutos" required>
-        <button>Adicionar missão</button>
+        <input id="nova-missao" placeholder="Ex.: caminhar 20 minutos" required>
+        <select id="area-missao" aria-label="Área da missão">
+          <option>Estudo</option>
+          <option>Trabalho</option>
+          <option>Saúde</option>
+          <option>Fé</option>
+          <option>Casa</option>
+          <option>Dinheiro</option>
+          <option>Vida pessoal</option>
+        </select>
+        <button>Adicionar</button>
       </form>
       <ul id="lista-missoes"></ul>
     </section>
@@ -36,19 +51,19 @@
       <p>Complete um foco para ganhar 20 XP.</p>
     </section>
     <section>
-      <h2>📚 Matérias</h2>
+      <h2>🌱 Áreas da vida</h2>
       <form id="form-materia">
-        <input id="nova-materia" placeholder="Ex.: Banco de Dados" required>
-        <button>Adicionar matéria</button>
+        <input id="nova-materia" placeholder="Ex.: Saúde" required>
+        <button>Adicionar área</button>
       </form>
       <ul id="lista-materias"></ul>
     </section>
     <section>
-      <h2>🔁 Revisão espaçada</h2>
-      <p>Adicione um tema. Depois marque se foi fácil ou difícil: o app agenda a próxima revisão.</p>
+      <h2>🔁 Revisão e lembretes</h2>
+      <p>Adicione algo para revisar ou lembrar. Marque fácil ou difícil e o app agenda a próxima vez.</p>
       <form id="form-revisao">
-        <input id="novo-tema" placeholder="Ex.: SELECT no MySQL" required>
-        <button>Adicionar tema</button>
+        <input id="novo-tema" placeholder="Ex.: pagar a conta de luz" required>
+        <button>Adicionar</button>
       </form>
       <ul id="lista-revisoes"></ul>
     </section>
@@ -57,7 +72,7 @@
       <ul id="lista-conquistas"></ul>
     </section>
   </main>
-  <footer><p>Progresso salvo no navegador (localStorage).</p></footer>
+  <footer><p>Progresso salvo no seu navegador. Feito por Estevão Freitas.</p></footer>
   <script src="script.js"></script>
 </body>
 </html>

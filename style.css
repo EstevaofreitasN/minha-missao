@@ -35,3 +35,10 @@ li .texto { flex: 1; }
 .conquista { font-weight: bold; }
 .bloqueada { color: #8a94a6; }
 footer { text-align: center; color: #57606a; margin-top: 20px; }
+
+/* Minha Missão: missão personalizada e áreas da vida */
+#form-missao-principal { flex-wrap: wrap; margin: 18px 0 8px; }
+#form-missao-principal label { width: 100%; font-weight: bold; }
+#missao-atual { font-size: 20px; font-weight: bold; }
+select { padding: 10px; border: 1px solid #c9d4e5; border-radius: 8px; background: #fff; }
+form { flex-wrap: wrap; }

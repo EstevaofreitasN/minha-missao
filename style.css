@@ -1,0 +1,37 @@
+/* CSS: aparência do Missão ETEC (sem biblioteca) */
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #eef4ff;
+  color: #17233b;
+  margin: 0;
+  padding: 24px;
+}
+header, main, footer { max-width: 860px; margin: 0 auto; }
+header {
+  background: linear-gradient(135deg, #0969da, #6f42c1);
+  color: #fff;
+  padding: 28px;
+  border-radius: 18px;
+}
+#placar { display: flex; gap: 12px; flex-wrap: wrap; font-weight: bold; }
+#placar span { background: rgba(255,255,255,.18); padding: 8px 12px; border-radius: 999px; }
+.barra { height: 14px; background: rgba(255,255,255,.3); border-radius: 999px; margin-top: 16px; overflow: hidden; }
+#barra-progresso { height: 100%; width: 0; background: #2da44e; transition: width .3s; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+section { background: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+form { display: flex; gap: 8px; }
+input { flex: 1; padding: 10px; border: 1px solid #c9d4e5; border-radius: 8px; }
+button {
+  padding: 10px 14px; border: 0; border-radius: 8px;
+  background: #0969da; color: #fff; cursor: pointer;
+}
+button:hover { background: #0757b5; }
+ul { list-style: none; padding: 0; }
+li { display: flex; gap: 8px; align-items: center; padding: 9px 0; border-bottom: 1px solid #edf1f7; }
+li .texto { flex: 1; }
+.feita .texto { text-decoration: line-through; color: #6a737d; }
+#relogio { font-size: 48px; font-weight: bold; text-align: center; margin: 12px 0; }
+.conquista { font-weight: bold; }
+.bloqueada { color: #8a94a6; }
+footer { text-align: center; color: #57606a; margin-top: 20px; }

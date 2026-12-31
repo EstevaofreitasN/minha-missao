@@ -188,3 +188,17 @@ document.getElementById("reiniciar").addEventListener("click", () => {
 salvar();
 desenhar();
 mostrarRelogio();
+// Migração final: substitui padrões antigos da versão anterior
+if (estado.materias.includes("HTML e CSS") || estado.materias.includes("Banco de Dados")) {
+  estado.materias = ["Estudo", "Trabalho", "Saúde", "Fé", "Casa", "Dinheiro", "Vida pessoal"];
+}
+const textosAntigos = ["Revisar uma matéria por 20 minutos", "Fazer um foco Pomodoro completo", "Revisar um tema antigo"];
+if (estado.missoes.some(m => textosAntigos.includes(m.texto))) {
+  estado.missoes = [
+    { texto: "Caminhar 20 minutos", area: "Saúde", feita: false },
+    { texto: "Organizar uma gaveta ou um canto da casa", area: "Casa", feita: false },
+    { texto: "Separar um valor para guardar", area: "Dinheiro", feita: false }
+  ];
+}
+salvar();
+desenhar();

@@ -1,64 +1,52 @@
-# 🎯 Missão ETEC — aplicativo web de estudos
+# 🎯 Missão ETEC — aplicativo web de produtividade
 
-Projeto de estudo de **Estevão Freitas**, formado pela ETEC em **Informática** e **Informática para Internet**.
+Aplicativo web desenvolvido por **Estevão Freitas**, formado pela ETEC em Informática e Informática para Internet.
 
-Um aplicativo web que mistura, numa tela só:
+## Funcionalidades
 
-- 📋 **Missões diárias** — tarefas do dia que desmarcam sozinhas no dia seguinte
-- ⏱️ **Foco Pomodoro** — 25 minutos de foco valendo 20 XP
-- 📚 **Lista de matérias**
-- 🔁 **Revisão espaçada simples** — tema fácil volta mais tarde, tema difícil volta amanhã
+- 📋 **Missões diárias** com reinício automático a cada dia
+- ⏱️ **Foco Pomodoro** de 25 minutos com recompensa de 20 XP
+- 📚 **Cadastro de matérias**
+- 🔁 **Revisão espaçada** com agendamento por nível de dificuldade
 - 🏆 **Conquistas, XP, nível e sequência de dias**
-- 💾 **Progresso salvo no navegador** (`localStorage`), sem conta e sem biblioteca paga
+- 💾 **Persistência local** com `localStorage`, sem dependências externas
 
-Feito só com **HTML, CSS e JavaScript puro**. É um projeto de estudo para reproduzir aprendendo — sem fingir domínio total.
+## Tecnologias
 
-## Arquivos
+HTML, CSS e JavaScript.
 
-- `index.html` — as seções da tela (missões, foco, matérias, revisão, conquistas)
-- `style.css` — aparência, cartões e barra de progresso
-- `script.js` — estado, salvar no navegador, desenhar listas, timer e regras de XP
+## Estrutura
 
-## Como abrir
+- `index.html` — interface e seções do aplicativo
+- `style.css` — layout, cartões e barra de progresso
+- `script.js` — estado, persistência, renderização, timer e regras de progresso
 
-Dê dois cliques em `index.html`. Funciona offline depois de baixar os três arquivos.
+## Execução
 
-## Como recriar por partes (passo a passo)
+Abrir `index.html` no navegador. O aplicativo funciona localmente, sem servidor.
 
-### Parte 1 — Tela
-1. Crie `index.html` com um cabeçalho e uma seção por vez.
-2. Ligue `style.css` e `script.js` e abra no navegador.
+## Funcionamento interno
 
-### Parte 2 — Aparência
-1. Crie `style.css`: fundo, cartões com sombra e barra de progresso.
-2. Mude uma cor e recarregue para ver o efeito.
+### 1. Interface
+A tela é dividida em missões, foco, matérias, revisão e conquistas, com placar de XP, nível e sequência.
 
-### Parte 3 — Estado salvo
-1. No `script.js`, crie o objeto `estado` com missões, matérias, revisões e XP.
-2. Salve com `localStorage.setItem` e leia com `JSON.parse`.
-3. Teste: adicione uma missão, recarregue a página e veja que ela continua lá.
+### 2. Estado e persistência
+O objeto `estado` concentra missões, matérias, revisões e XP. A cada alteração, o estado é serializado em JSON e salvo no `localStorage`; na abertura, é restaurado com `JSON.parse`.
 
-### Parte 4 — Missões e progresso
-1. Desenhe a lista de missões a partir do estado.
-2. Ao marcar uma missão, some 10 XP e atualize a barra de progresso.
-3. Ao virar o dia, desmarque as missões e atualize a sequência.
+### 3. Missões e progresso
+Concluir uma missão concede 10 XP e atualiza a barra de progresso. Na virada do dia, as missões são desmarcadas e a sequência diária é recalculada.
 
-### Parte 5 — Foco Pomodoro
-1. Crie o relógio de 25:00 com `setInterval` de 1 segundo.
-2. Adicione iniciar, pausar e reiniciar.
-3. Ao terminar, some 20 XP. Para testar rápido, troque 25 por 1 minuto.
+### 4. Foco Pomodoro
+O temporizador usa `setInterval` de 1 segundo, com iniciar, pausar e reiniciar. Ao concluir o ciclo, são concedidos 20 XP.
 
-### Parte 6 — Revisão espaçada
-1. Cada tema guarda `proxima` (data) e `intervalo` (dias).
-2. **Fácil:** o intervalo cresce (1 → 3 → 7 → 15...). **Difícil:** volta para 1 dia.
-3. Mostre “revisar hoje” quando a data chegar.
+### 5. Revisão espaçada
+Cada tema guarda a próxima data e o intervalo em dias. Revisão fácil amplia o intervalo (1 → 3 → 7 → 15 dias); revisão difícil retorna o intervalo para 1 dia.
 
-### Parte 7 — Conquistas
-1. Liste conquistas como condições sobre o estado (ex.: `xp >= 100`).
-2. Mostre ✅ quando desbloquear e 🔒 quando ainda não.
+### 6. Conquistas
+As conquistas são condições avaliadas sobre o estado (missões concluídas, focos, XP, matérias e temas de revisão) e exibidas como desbloqueadas ou bloqueadas.
 
-## Ideias para evoluir depois
+## Evoluções previstas
 
-- Som ao terminar o foco
-- Gráfico da semana
-- Exportar e importar o progresso em arquivo
+- Notificação sonora ao fim do foco
+- Histórico semanal de progresso
+- Exportação e importação dos dados locais

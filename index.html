@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missão ETEC — aplicativo de estudos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎯 Missão ETEC</h1>
+    <p>Missões diárias, foco e revisão espaçada — projeto de estudo de Estevão Freitas.</p>
+    <div id="placar">
+      <span id="xp">XP: 0</span>
+      <span id="nivel">Nível 1</span>
+      <span id="sequencia">Sequência: 0 dia(s)</span>
+    </div>
+    <div class="barra"><div id="barra-progresso"></div></div>
+    <p id="resumo-progresso">0% das missões de hoje</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>📋 Missões de hoje</h2>
+      <form id="form-missao">
+        <input id="nova-missao" placeholder="Ex.: revisar HTML por 20 minutos" required>
+        <button>Adicionar missão</button>
+      </form>
+      <ul id="lista-missoes"></ul>
+    </section>
+
+    <section>
+      <h2>⏱️ Foco (Pomodoro)</h2>
+      <p id="relogio">25:00</p>
+      <button id="iniciar">Iniciar foco</button>
+      <button id="pausar">Pausar</button>
+      <button id="reiniciar">Reiniciar</button>
+      <p>Complete um foco para ganhar 20 XP.</p>
+    </section>
+
+    <section>
+      <h2>📚 Matérias</h2>
+      <form id="form-materia">
+        <input id="nova-materia" placeholder="Ex.: Banco de Dados" required>
+        <button>Adicionar matéria</button>
+      </form>
+      <ul id="lista-materias"></ul>
+    </section>
+
+    <section>
+      <h2>🔁 Revisão espaçada</h2>
+      <p>Adicione um tema. Depois marque se foi fácil ou difícil: o app agenda a próxima revisão.</p>
+      <form id="form-revisao">
+        <input id="novo-tema" placeholder="Ex.: SELECT no MySQL" required>
+        <button>Adicionar tema</button>
+      </form>
+      <ul id="lista-revisoes"></ul>
+    </section>
+
+    <section>
+      <h2>🏆 Conquistas</h2>
+      <ul id="lista-conquistas"></ul>
+    </section>
+  </main>
+
+  <footer><p>Progresso salvo no navegador (localStorage). Sem conta e sem biblioteca paga.</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

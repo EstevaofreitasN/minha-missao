@@ -1,49 +1,52 @@
-# 🎯 Missão ETEC — aplicativo web de produtividade
+# 🎯 Minha Missão — avance todo dia
 
-Aplicativo web desenvolvido por **Estevão Freitas**, formado pela ETEC em Informática e Informática para Internet.
+Aplicativo web para qualquer pessoa definir a própria missão e avançar um pouco todo dia, em todas as áreas da vida: **estudo, trabalho, saúde, fé, casa, dinheiro e vida pessoal**.
+
+**Usar agora:** https://estevaofreitasn.github.io/minha-missao/
+
+Desenvolvido por **Estevão Freitas**.
 
 ## Funcionalidades
 
-- 📋 **Missões diárias** com reinício automático a cada dia
-- ⏱️ **Foco Pomodoro** de 25 minutos com recompensa de 20 XP
-- 📚 **Cadastro de matérias**
-- 🔁 **Revisão espaçada** com agendamento por nível de dificuldade
+- 🎯 **Missão personalizada** — a pessoa escreve qual é a missão dela
+- 📋 **Missões diárias por área** — estudo, trabalho, saúde, fé, casa, dinheiro ou vida pessoal
+- ⏱️ **Foco Pomodoro** de 25 minutos valendo 20 XP
+- 🌱 **Áreas da vida** personalizáveis
+- 🔁 **Revisão e lembretes** com agendamento por dificuldade
 - 🏆 **Conquistas, XP, nível e sequência de dias**
-- 💾 **Persistência local** com `localStorage`, sem dependências externas
+- 💾 **Progresso salvo no navegador** (`localStorage`), sem conta e sem custo
+
+## Exemplos de missão
+
+- Saúde: “Caminhar 20 minutos por dia”
+- Fé: “Orar e ler a Bíblia toda manhã”
+- Dinheiro: “Guardar um valor toda semana”
+- Casa: “Manter a casa organizada, um canto por dia”
+- Trabalho: “Entregar minhas tarefas no prazo”
+- Estudo: “Estudar 30 minutos por dia”
 
 ## Tecnologias
 
-HTML, CSS e JavaScript.
+HTML, CSS e JavaScript, sem dependências externas.
 
 ## Estrutura
 
-- `index.html` — interface e seções do aplicativo
+- `index.html` — interface: missão principal, missões do dia, foco, áreas, revisão e conquistas
 - `style.css` — layout, cartões e barra de progresso
-- `script.js` — estado, persistência, renderização, timer e regras de progresso
+- `script.js` — estado, persistência local, renderização, timer e regras de progresso
 
 ## Execução
 
-Abrir `index.html` no navegador. O aplicativo funciona localmente, sem servidor.
+Abrir o link publicado acima ou o arquivo `index.html` no navegador.
 
 ## Funcionamento interno
 
-### 1. Interface
-A tela é dividida em missões, foco, matérias, revisão e conquistas, com placar de XP, nível e sequência.
-
-### 2. Estado e persistência
-O objeto `estado` concentra missões, matérias, revisões e XP. A cada alteração, o estado é serializado em JSON e salvo no `localStorage`; na abertura, é restaurado com `JSON.parse`.
-
-### 3. Missões e progresso
-Concluir uma missão concede 10 XP e atualiza a barra de progresso. Na virada do dia, as missões são desmarcadas e a sequência diária é recalculada.
-
-### 4. Foco Pomodoro
-O temporizador usa `setInterval` de 1 segundo, com iniciar, pausar e reiniciar. Ao concluir o ciclo, são concedidos 20 XP.
-
-### 5. Revisão espaçada
-Cada tema guarda a próxima data e o intervalo em dias. Revisão fácil amplia o intervalo (1 → 3 → 7 → 15 dias); revisão difícil retorna o intervalo para 1 dia.
-
-### 6. Conquistas
-As conquistas são condições avaliadas sobre o estado (missões concluídas, focos, XP, matérias e temas de revisão) e exibidas como desbloqueadas ou bloqueadas.
+1. A missão principal e todo o progresso ficam no objeto `estado`, salvo em JSON no `localStorage`.
+2. Cada missão do dia tem texto e área; concluir concede 10 XP e atualiza a barra de progresso.
+3. Na virada do dia, as missões são desmarcadas e a sequência diária é recalculada.
+4. O foco usa `setInterval` de 1 segundo; concluir o ciclo concede 20 XP.
+5. Revisões e lembretes guardam próxima data e intervalo: fácil amplia o intervalo, difícil retorna para 1 dia.
+6. Conquistas são condições avaliadas sobre o estado, como missão definida, focos concluídos e 100 XP.
 
 ## Evoluções previstas
 
